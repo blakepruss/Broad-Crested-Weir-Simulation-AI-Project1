@@ -14,6 +14,16 @@
 #ai-modal p{margin:0 0 24px;font-size:15px;line-height:1.6;color:GrayText}
 #ai-modal button{background:#1686b4;color:#fff;border:none;border-radius:9px;padding:11px 38px;font-size:15px;font-weight:700;cursor:pointer;transition:background .15s}
 #ai-modal button:hover{background:#1270a0}
+
+/* ── Presentation Transcript Modal ── */
+#transcript-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px}
+#transcript-modal-overlay.open{display:flex}
+#transcript-modal{background:Canvas;color:CanvasText;border-radius:16px;padding:24px 28px;max-width:760px;width:100%;max-height:84vh;display:flex;flex-direction:column;box-shadow:0 12px 44px rgba(0,0,0,.4);border:1px solid color-mix(in srgb,CanvasText 18%,transparent)}
+.transcript-header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.transcript-header h2{margin:0;font-size:20px}
+.transcript-close{padding:6px 12px;font-size:14px;font-weight:700;border-radius:8px}
+#transcript-body{overflow-y:auto;white-space:pre-line;font-size:14px;line-height:1.65;padding:14px 16px;border-radius:10px;background:color-mix(in srgb,Canvas 93%,CanvasText 7%);border:1px solid color-mix(in srgb,CanvasText 14%,transparent)}
+
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color-scheme:light dark}
 *{box-sizing:border-box}
 body{margin:0;background:Canvas;color:CanvasText}
@@ -136,7 +146,6 @@ footer{color:GrayText;font-size:12px;margin-top:14px}
 .qa-opt.wrong{background:rgba(239,68,68,.16);border-color:#dc2626;color:CanvasText}
 .qa-exp{display:none;font-size:13px;padding:9px 11px;border-radius:8px;background:color-mix(in srgb,Canvas 88%,#1686b4 12%);margin-top:6px;line-height:1.55}
 .qa-exp.show{display:block}
-
 </style>
 </head>
 <body>
@@ -150,6 +159,141 @@ footer{color:GrayText;font-size:12px;margin-top:14px}
   </div>
 </div>
 
+<!-- ── Presentation Transcript Modal ── -->
+<div id="transcript-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="transcript-modal-title">
+  <div id="transcript-modal">
+    <div class="transcript-header">
+      <h2 id="transcript-modal-title">Presentation Transcript</h2>
+      <button id="transcript-modal-close" class="transcript-close" type="button" aria-label="Close transcript">✕</button>
+    </div>
+    <div id="transcript-body">Presentation Transcript - 0:000 secondsAll righty. Welcome to our our broadcasted weird simulator. Obviously built with AI, so do without what you
+0:088 secondswill. I love adding AI slop to the internet. Now, so over here in this section,
+0:1717 secondsthis is like the model. And we can adjust a lot of these things. We can adjust this water depth. We can adjust the height, the length here, the water
+0:2525 secondsdepth downstream, and the height of the water on top of the weir itself. I think we can also adjust the width, which I
+0:3434 secondsjust said. So, we did that by adjusting these variables. So, that one made it taller. Obviously, it's so tall that it
+0:4040 secondswire came over the top. Um, made this lower lower.
+0:4848 secondsI think that makes this wider.
+0:5151 secondsand all sorts of things. And then there's also these right here, different scenarios. So this is just a standard flow. That's what we were on. This is a very small one used for teaching.
+1:041 minute, 4 secondsSo a much wider one. Um this one, the water is higher here than here or the same depth. I guess
+1:141 minute, 14 secondsa very narrow one. And then obviously this one's just acting as a regular old dam.
+1:211 minute, 21 secondsUm, so that's all over here. And then if you go all the way to the bottom, it'll tell you like the amount of water flowing, the amount
+1:301 minute, 30 secondsof energy flowing, um, all that fun things. So now we're
+1:381 minute, 38 secondsour slideshow here. I kind of just showed you this. We use this equation
+1:431 minute, 43 secondsright here to do all of that. Okay. Um, and these are just the assumptions we have like water is incompressible.
+1:541 minute, 54 secondsThe stream over the crest is flat. We're not going to include approach velocity.
+2:022 minutes, 2 secondsUm, yeah, basic stuff.
+2:072 minutes, 7 secondsThis is just how to use it. Like I already showed you, just adjust these to move things your flow.
+2:152 minutes, 15 secondsSo, I'm going to let Blake have some of the math for a hot minute.
+2:202 minutes, 20 secondsWait, so what we're going to be starting with is basically um showing what our head
+2:282 minutes, 28 secondsis. So, we're going to keep it with static head. So, this is going to be so our head is equal to Y1 minus P. Our y1
+2:372 minutes, 37 secondsis our upstream water depth minus our p which is the variable for our um crest height. Um there's you can also use this
+2:472 minutes, 47 secondsdoing approach velocity which is the um head is equal to still y1 minus p and then
+2:542 minutes, 54 secondsyou can't see that by the way. Still y1 minus p plus our velocity at 0.1^ 2 / 2
+3:023 minutes, 2 seconds* gravity. Now the reason we do not use this one is because we are focusing on when our upstream water is very deep. So
+3:113 minutes, 11 secondsin a um version of using um even smaller variables all that since velocity um our
+3:203 minutes, 20 secondsupstream water depth is very deep this velocity is going to be very small almost close to zero. So this is just um we just do not use this this is notable.
+3:303 minutes, 30 secondsSo from that we have um that our head is equal to our approach head or our total head static head is equal to total head.
+3:403 minutes, 40 secondsUm from there we are going to solve for our volutric discharge which is Q. And then we know to find that it's going to
+3:483 minutes, 48 secondsbe the area time velocity. Um and then for our area we are going to use a u
+3:573 minutes, 57 secondsthe surface area of a little part of the thing. So we will do our B * Y which is
+4:044 minutes, 4 secondsour channel width time the depth time velocity. And now next we want to solve for a unit of discharge. To solve for
+4:124 minutes, 12 secondsthe unit of discharge all we will do is divide B by both sides. So divide the channel width by both sides. So then we
+4:204 minutes, 20 secondsget that our um unit of discharge is equal to the volume metric discharge divided by the channel width and it is
+4:284 minutes, 28 secondsalso equal to um the depth times velocity. Now from
+4:364 minutes, 36 secondsthere we can also solve for velocity which we'll use in a minute which velocity is equal to Q / I can't say that Q um velocity is equal to Q / Y.
+4:494 minutes, 49 secondsSo from this point we want to solve for energy. So our specific energy. So our
+4:564 minutes, 56 secondsspecific energy is equal to um y + v^
+5:045 minutes, 4 secondssquar over 2 g and then this is also equal to our head.
+5:135 minutes, 13 secondsSo if we um look at this we can solve for v. We already did. So e with respect
+5:205 minutes, 20 secondsto y is equal to y + q^2 / 2 g y^2.
+5:315 minutes, 31 secondsNow from this we want to take we want to find the minimum specific energy. So to do this we are going to differentiate this with respect to y. So it's going to
+5:405 minutes, 40 secondsbe d e of d y is equal to 1 minus
+5:475 minutes, 47 secondsI'm sorry 1 + q^2 over 2 g -2 y
+5:565 minutes, 56 secondsto the -3 and then we set that equal to zero since we're working with a steady flow. So let me rewrite this down here.
+6:056 minutes, 5 secondsSo it's going to be 1 minus -2 q^2 over 2 g y to the 3.
+6:176 minutes, 17 secondsSo if we redo this we get that's one um
+6:266 minutes, 26 secondsyeah so when we redo this we get that it is equal to 1 - q^2 over g y 3 = 0 and
+6:376 minutes, 37 secondswe want to um take this and solve for our q ^2.
+6:426 minutes, 42 secondsSo to solve for our q ^2 we get q ^2 is equal to g y 3. And now while we solve
+6:516 minutes, 51 secondsfor this we are um assuming that our um depth is is around or equal to our
+7:007 minutescritical depth. So this turns into q^2 is equal to g yc3.
+7:077 minutes, 7 secondsAnd now from this point, we're going to plug this back into our specific energy equation with respect to our critical depth since we're trying to find the minimum specific energy.
+7:177 minutes, 17 secondsSo ey is equal to y
+7:217 minutes, 21 secondsc + g y 3 c over
+7:287 minutes, 28 seconds2 g y 2 c = z. If we solve this, we get y c +
+7:387 minutes, 38 seconds12 g I mean sorry 12 y c = z. To go even
+7:467 minutes, 46 secondsfurther, we get that um this our energy y is equal to
+7:577 minutes, 57 secondsthree y. Now if we remember we said energy was equal to our head. So if we set this we get that y c is equal to 2
+8:078 minutes, 7 secondsover3 heads. So that is what we call our head rule. Um
+8:138 minutes, 13 secondsso now that we have that we can plug that back into um our Q. So if we go
+8:228 minutes, 22 secondsback to here we get that um Q2 is equal to G * 2 over3 head
+8:348 minutes, 34 secondscubed. So then when we solve for that we're going to solve for Q ideal which is we just take the square root of both
+8:428 minutes, 42 secondssides. So Q um so our unit of discharge is equal to the square of gravity *
+8:508 minutes, 50 seconds2 over3 head to the power of three halves.
+8:568 minutes, 56 secondsSo now that we have our Q ideal we can solve for our volutric discharge which is what our simulator is fully solving
+9:039 minutes, 3 secondsfor. So for a volutric discharge we get um if we remember it's B *
+9:129 minutes, 12 secondsum if we remember it's B * Q.
+9:179 minutes, 17 secondsSo this is when we are working in ideal conditions. Um if you look at a normal we simul um a normal weird it's not in ide um it's not in idealite conditions.
+9:309 minutes, 30 secondsSo we have to deal with boundary coefficients, friction, all of that. So what we do is we will take Q is equal to
+9:379 minutes, 37 secondsB * Q * CD which is our discharge coefficient which accounts for all that friction boundaries and all of that. So
+9:459 minutes, 45 secondsthen we get Q is equal to CD *
+9:529 minutes, 52 secondsum B which is our channel width time Q which we got was square root of gravity * 2/3 head to three.
+10:0510 minutes, 5 secondsAnd that is our basic equation for volumet after discharge. You can go even further in depth and plug the head back
+10:1110 minutes, 11 secondsinto it, which is Q = P B G 23
+10:1810 minutes, 18 secondsY1 - P to 3.
+10:2510 minutes, 25 secondsSo that is our volumetric dischards. Our simulator also checks a couple different things. It checks that our FRA number um
+10:3210 minutes, 32 secondswhich the FRA number is basically solving for um our inertial and gravitational forces and that is
+10:4110 minutes, 41 secondsbasically checking that our um critical frame is equal to one. So when
+10:4810 minutes, 48 secondsit solves for a frame number for us it is using FRA number C the critical frame number is equal to the velocity over G.
+10:5910 minutes, 59 secondsgravity times the depth 3 CC so that we all show that we're at critical
+11:0711 minutes, 7 secondssquare root and this has to equal one for it to show us our volumetric discharge. If it doesn't equal one, this
+11:1311 minutes, 13 secondsis where we get our sub um subcritical supercritical um and all that. Next thing we can solve
+11:2111 minutes, 21 secondsfor our thing checks for is our velocity broke velocity which is the same thing as what we saw for velocity in the
+11:2811 minutes, 28 secondsbeginning which is just Q over Y C to the
+11:4011 minutes, 40 secondsVC= Q over YC and that is all. Now, if we go back to
+11:4811 minutes, 48 secondshere, um, we have a couple different things to check this. So, when you put in your numbers, we have our math check, show you all the math I just did, um,
+11:5711 minutes, 57 secondswith to find our final. Um and then we can go to our EY curve which kind of shows you um a curve with the crest depth with respect to specific energy.
+12:0912 minutes, 9 secondsShows you where our FRA number is um shows you what the critical depth is equal to what the minimal energy is.
+12:1912 minutes, 19 secondsAnd then um we also have a section for our equations to show you that same math I go through so you don't have to keep watching this video. And then the theory
+12:2712 minutes, 27 secondsbehind it which shows the um subcritical approach um draw down and acceleration critical control in the crest super
+12:3512 minutes, 35 secondscritical spill continuity um steady and compressible fluid all of that
+12:4112 minutes, 41 secondsum and then he is going to take over for our um
+12:4812 minutes, 48 secondsAI workflow which is basically he's just going to explain how we used AI and what it did for us.
+12:5812 minutes, 58 secondsAll right. Yeah. So Blake just clicked through the math that he just showed on the iPad.
+13:0313 minutes, 3 secondsAnd like he said, I'm going to go through the AI workflow. So I did most of the initial build with the AI.
+13:1213 minutes, 12 secondsUm this is a lot of words. I did a lot of pictures in mine, but whatever. So pretty much I told I think it was chat
+13:1913 minutes, 19 secondsfirst. to DTP um what I wanted and I just had it build it to probably about 90% of what I wanted and then I gave it
+13:2813 minutes, 28 secondsto Claude. Yep. And Claude and had Claude
+13:3513 minutes, 35 secondsum tell me what's wrong with it and help me fix it. And then when it was probably about 99% done
+13:4413 minutes, 44 secondsthere um pretty much exactly what we wanted. There were a few um issues. One we had was like it wouldn't put numbers
+13:5213 minutes, 52 secondsunder a square root sign in like math section.
+13:5813 minutes, 58 secondsYeah. So, but um there's a few more little bits and bobs we needed to do and we asked Gemini to do that and I guess Blake actually used Gemini to do that.
+14:1114 minutes, 11 secondsUm that was most of it. I have more slides. Is that just a just a
+14:1814 minutes, 18 secondsum there were some math issues with them that giving it back and forth between Claude Gemini and um GBT they hopefully got fixed. I don't really know 100%.
+14:3214 minutes, 32 secondsAnd yeah, that was about it. It didn't take too terribly long and we got it done. So the next part I'm going to go through is basically our class
+14:4114 minutes, 41 secondsreflection. So what we've done, what we implemented this from our class and what we want to know more about. Um so what
+14:4814 minutes, 48 secondswe've impleeded is steady flow which means that um the flow in equals flow out. Um another one is incompressible
+14:5714 minutes, 57 secondsfluid. So density is always constant. Um the next thing we've also added from our class is basically what a head is and
+15:0515 minutes, 5 secondsthat's the way of expressing fluid energy as an equivalent vertical height of water. Um so we use static head. You
+15:1215 minutes, 12 secondscan also use total energy head. The reason we didn't use that is because we um focused on that our channel bed is
+15:2015 minutes, 20 secondsdeep. So that the velocity is almost zero. So it's it's not needed. Um the things we want to learn more about that
+15:2815 minutes, 28 secondswe didn't a lot in this class was um this thing called a fraud number. We didn't really know what it was at the beginning, but it basically compares how
+15:3615 minutes, 36 secondsfast the water is moving to how fast a surface ripple or gravity wave travels.
+15:4215 minutes, 42 secondsAnd for us, we wanted to keep our FR number at one, which is critical flow.
+15:4615 minutes, 46 secondsUm, if it is less than one, ripples can travel upstream. If it is greater one,
+15:5315 minutes, 53 secondsgreater than one, fast water sweeps ripples downstream. Um, the next thing we want to learn more about is the Villa
+16:0016 minutesMonte submergence correction, which is FS. So, this one I honestly don't have a big idea about it, which is why we want
+16:0816 minutes, 8 secondsto learn more about it. But this is um what chat um our AI thinks we should add for the full engineering um simulator.
+16:1716 minutes, 17 secondsSo, normally water spills freely over the wire crest. However, the downstream tail water backs up higher than the critical water level on the crest. it
+16:2516 minutes, 25 secondsdrowns or submerges the wire and slows down the flow. So this basically calculates that and uh shows how much of a correction it will need.
+16:3516 minutes, 35 secondsUm something else with our thing is you can also include approach velocity if we need to. Um especially if you're working with the downstream being higher up,
+16:4316 minutes, 43 secondswhich is what approach velocity is. Um but like Isaac said, he worked on most of that. I used the Google Gemini. Um,
+16:5116 minutes, 51 secondsand then also, um, went through to make sure the fluid mechanics math was correct.
+16:5816 minutes, 58 secondsAnd then for our references, we use just what we've learned in class through our notes. And then um Chad GPT Claude and
+17:0517 minutes, 5 secondsGemini AI which he also has a slideshow of our conversations if needed."</div>
+  </div>
+</div>
+
 <main class="app">
 <header>
   <div>
@@ -159,6 +303,7 @@ footer{color:GrayText;font-size:12px;margin-top:14px}
   </div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
     <a href="https://www.youtube.com/watch?v=z-wRuC6aYRc" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;border:1px solid color-mix(in srgb,CanvasText 20%,transparent);border-radius:9px;padding:9px 12px;font-size:13px;text-decoration:none;color:inherit">Watch Presentation</a>
+    <button id="open-transcript-btn" type="button">Presentation Transcript</button>
     <button id="reset" type="button">↻ Reset variables</button>
   </div>
 </header>
@@ -987,6 +1132,32 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
     });
   }
 
+  // Presentation Transcript Modal controls
+  var openTranscriptBtn = document.getElementById('open-transcript-btn');
+  var closeTranscriptBtn = document.getElementById('transcript-modal-close');
+  var transcriptOverlay = document.getElementById('transcript-modal-overlay');
+
+  function openTranscriptModal() {
+    if (transcriptOverlay) transcriptOverlay.classList.add('open');
+  }
+
+  function closeTranscriptModal() {
+    if (transcriptOverlay) transcriptOverlay.classList.remove('open');
+  }
+
+  if (openTranscriptBtn) openTranscriptBtn.addEventListener('click', openTranscriptModal);
+  if (closeTranscriptBtn) closeTranscriptBtn.addEventListener('click', closeTranscriptModal);
+  if (transcriptOverlay) {
+    transcriptOverlay.addEventListener('click', function (e) {
+      if (e.target === transcriptOverlay) closeTranscriptModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && transcriptOverlay && transcriptOverlay.classList.contains('open')) {
+      closeTranscriptModal();
+    }
+  });
+
   const $  = id => document.getElementById(id);
   const f  = (x, n) => Number(x).toFixed(n === undefined ? 2 : n);
 
@@ -1229,12 +1400,9 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
       return;
     }
 
-    // Exact mathematical critical point for active unit discharge q:
-    // dE/dy = 1 - q^2 / (g * y^3) = 0  =>  yc_q = (q^2 / g)^(1/3),  E_min_q = 1.5 * yc_q
     const yc_q   = Math.cbrt((res.q * res.q) / G);
     const Emin_q = 1.5 * yc_q;
 
-    // Ideal frictionless control point (where Cd = 1):
     const yc_ideal   = res.yc;
     const Emin_ideal = res.H_eff;
 
@@ -1242,7 +1410,6 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
     const toX = E => padL + (E / maxAxis) * plotW;
     const toY = y => padT + plotH - (y / maxAxis) * plotH;
 
-    // Sample E(y) = y + q^2 / (2 * g * y^2)
     const yMinSample = Math.max(yc_q * 0.28, 0.01);
     const yMaxSample = maxAxis * 0.96;
     const steps = 140;
@@ -1255,7 +1422,6 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
       }
     }
 
-    // Grid lines
     let gridHtml = '';
     const ticks = 4;
     for (let t = 1; t <= ticks; t++) {
@@ -1274,24 +1440,19 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
 
     svg.innerHTML = `
       ${gridHtml}
-      <!-- Axes -->
       <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <line x1="${padL}" y1="${padT+plotH}" x2="${padL+plotW}" y2="${padT+plotH}" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text x="${padL + plotW/2}" y="${H_px - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">Specific Energy E (m)</text>
       <text x="16" y="${padT + plotH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" transform="rotate(-90 16 ${padT + plotH/2})">Crest Depth y (m)</text>
 
-      <!-- 45-degree E = y asymptote -->
       <line x1="${toX(0)}" y1="${toY(0)}" x2="${toX(maxAxis*0.92)}" y2="${toY(maxAxis*0.92)}" stroke="GrayText" stroke-width="1.3" stroke-dasharray="5,5" opacity="0.65"/>
       <text x="${toX(maxAxis*0.74)}" y="${toY(maxAxis*0.78)}" font-size="11" fill="GrayText">E = y (Fr → 0)</text>
 
-      <!-- Horizontal & vertical critical depth dashed lines -->
       <line x1="${padL}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,4"/>
       <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${padT+plotH}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4,4"/>
 
-      <!-- E(y) curve -->
       <polyline fill="none" stroke="#1686b4" stroke-width="2.8" points="${pts.join(' ')}"/>
 
-      <!-- Critical vertex marker -->
       <circle cx="${cx}" cy="${cy}" r="5.5" fill="#f59e0b" stroke="Canvas" stroke-width="1.8"/>
       <text x="${Math.min(W - 145, cx + 10)}" y="${cy - 8}" font-size="11.5" font-weight="700" fill="#d97706">Critical (Fr = 1)</text>
       <text x="${Math.min(W - 145, cx + 10)}" y="${cy + 7}" font-size="10.5" fill="currentColor">yc = ${f(yc_q, 3)} m, Emin = ${f(Emin_q, 3)} m</text>
@@ -1388,9 +1549,9 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
           </span>
         </div>
         <div class="check-math">
-          • <b>Approach Head ($H_0 = H + V_1^2/2g$):</b> Static $H = ${f(res.H_static, 4)}\\text{ m}$, Velocity head $V_1^2/2g = ${f((res.V1*res.V1)/(2*G), 4)}\\text{ m} \\implies H_0 = \\mathbf{${f(res.H0, 4)}\\text{ m}}$ ${useH0 ? `(Active iterative error: ${h0Residual.toExponential(1)})` : '(Toggle ON below sliders to use $H_0$ in $Q$)'}<br>
-          • <b>Villemonte Submergence ($y_2 > P + y_c$):</b> Tailwater $y_2 = ${f(v.tail, 2)}\\text{ m}$ vs. critical limit $P + y_c = ${f(modLimit, 3)}\\text{ m}$. Factor $f_s = \\mathbf{${f(res.fs, 4)}} \\implies Q_{\\text{eff}} = \\mathbf{${f(res.Q_eff, 4)}\\text{ m}^3/\\text{s}}$<br>
-          • <b>Broad-Crest Ratio ($0.08 \\le H/L \\le 0.50$):</b> $H_{\\text{eff}}/L = \\mathbf{${f(res.hlRatio, 3)}}$ ${hlValid ? '(Within ISO 4374 range)' : '(Outside standard 0.08–0.50 range)'}
+- <b>Approach Head ($H_0 = H + V_1^2/2g$):</b> Static $H = ${f(res.H_static, 4)}\\text{ m}$, Velocity head $V_1^2/2g = ${f((res.V1*res.V1)/(2*G), 4)}\\text{ m} \\implies H_0 = \\mathbf{${f(res.H0, 4)}\\text{ m}}$ ${useH0 ? `(Active iterative error: ${h0Residual.toExponential(1)})` : '(Toggle ON below sliders to use $H_0$ in $Q$)'}<br>
+- <b>Villemonte Submergence ($y_2 > P + y_c$):</b> Tailwater $y_2 = ${f(v.tail, 2)}\\text{ m}$ vs. critical limit $P + y_c = ${f(modLimit, 3)}\\text{ m}$. Factor $f_s = \\mathbf{${f(res.fs, 4)}} \\implies Q_{\\text{eff}} = \\mathbf{${f(res.Q_eff, 4)}\\text{ m}^3/\\text{s}}$<br>
+- <b>Broad-Crest Ratio ($0.08 \\le H/L \\le 0.50$):</b> $H_{\\text{eff}}/L = \\mathbf{${f(res.hlRatio, 3)}}$ ${hlValid ? '(Within ISO 4374 range)' : '(Outside standard 0.08–0.50 range)'}
         </div>
       </div>
     `;
@@ -1465,7 +1626,6 @@ Q  = Cd * b * math.sqrt(g) * (yc ** 1.5)</pre>
     updateMathCheck(v, res, useH0);
     renderSpecificEnergyCurve(res, v);
 
-    // Live numerical walkthrough inside Equations tab
     const liveWalk = $('eq_live_walkthrough');
     if (liveWalk) {
       if (H <= 0) {
